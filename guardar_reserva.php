@@ -72,8 +72,10 @@ try {
     responder(['ok' => true, 'id_reserva' => $idRes]);
 } catch (mysqli_sql_exception $e) {
     $conexion->rollback();
-    $msg = ($e->getCode() === 1062) ? 'Ese turno ya fue reservado. Elegí otro horario.' : 'No se pudo guardar la reserva. Intentá de nuevo.';
+    error_log('RESERVA ERROR: ' . $e->getMessage());
+    $msg = ($e->getCode() === 1062) ? 'Ese turno ya fue reservado. Elegí otro horario.' : 'DEBUG: ' . $e->getMessage();
     responder(['ok'=>false,'error'=>$msg], 409);
+
 } catch (Throwable $e) {
     $conexion->rollback();
     responder(['ok'=>false,'error'=>$e->getMessage()], 409);
