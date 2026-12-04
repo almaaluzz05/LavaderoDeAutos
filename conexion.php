@@ -3,7 +3,7 @@
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 header_remove('X-Powered-By');
 try {
-    $conexion = new mysqli('phpmyadmin', 'RedesInformaticas', '', 'lavaderodeautos');
+    $conexion = new mysqli('HOST', 'phpmyadmin', 'RedesInformaticas', 'lavaderodeautos');
     $conexion->set_charset('utf8mb4');
 } catch (Throwable $e) {
     http_response_code(500);
