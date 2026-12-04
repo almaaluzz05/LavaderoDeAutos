@@ -3,9 +3,9 @@
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 header_remove('X-Powered-By');
 try {
-    $conexion = new mysqli('HOST', 'phpmyadmin', 'RedesInformaticas', 'lavaderodeautos');
+    $conexion = new mysqli('localhost', 'phpmyadmin', 'RedesInformaticas', 'lavaderodeautos');
     $conexion->set_charset('utf8mb4');
-} catch (Throwable $e) {
+} catch (Throwable $e) { 
     http_response_code(500);
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode(['ok' => false, 'error' => 'No se pudo conectar con la base de datos.']);
