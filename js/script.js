@@ -11,7 +11,7 @@ function toast(msg) {
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200);
 }
 async function api(url, opts) {
-  const r = await (typeof apiLocal === 'function' ? apiLocal(url, opts) : fetch(url, opts));
+  const r = await fetch(url, opts);
   const j = await r.json().catch(() => ({ ok: false, error: 'Respuesta inválida del servidor.' }));
   if (!j.ok) throw new Error(j.error || 'Error inesperado');
   return j;
